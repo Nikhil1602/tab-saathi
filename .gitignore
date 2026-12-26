@@ -1,0 +1,49 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Extension packages: build them, don't store them
+*.zip
+*.crx
+dist/
+build/
+
+# Python (own-stt)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.whl
+
+# Speech models and recordings: large or private
+models/
+*.onnx
+*.gguf
+ggml-*.bin
+*.wav
+*.mp3
+*.m4a
+*.webm
+recordings/
+
+# Node and test output
+node_modules/
+test-results/
+playwright-report/
+coverage/
+*.log
+
+# Chrome profiles used for testing: they hold your saved API keys
+chrome-profile/
+user-data/
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Saathi",
+  "description": "Say or type what you want done. Tab Saathi works in your browser tab while you watch.",
+  "version": "0.5.0",
+  "minimum_chrome_version": "123",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0qnzdVUl2uPa5BEeUdnABVFS8QnfsMPCG7EIoe5h10sOpIsI62nsVY9wmM40TSPbuTZc42ewGilwtVD5R2wvA9K+STANUDBSqc3esyaHrhK05IyQ+kFvrZUN4Y3MyeJw/0PGwygvfVzmYCeH5tsFvPhfzIPS1bt6esnL1Jcm8jnXW0robRcWETokkJoYS3cmTAU8+MhWFfcfExBr/a9kbHEftL6wzxeebBXWadVqH4IfUuuXS+WiZIr+wHPZA0+kHd8rJrOmkCVt0+VlPGqum7h9JEVZ/8Yd7kJVHvlt/tSYjzZdDLBiDMfr39PjwYeqE3GpPNiIuwmVtf/zglmzLQIDAQAB",
+  "permissions": ["sidePanel", "storage", "debugger", "scripting", "tabs", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["http://*/*", "https://*/*", "ws://*/*", "wss://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Tab Saathi" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

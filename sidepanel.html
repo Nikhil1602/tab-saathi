@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Tab Saathi</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body data-s="idle">
+
+<section class="view" id="welcome" inert>
+  <div class="sky"><i></i><i></i></div>
+  <div class="hero">
+    <canvas id="globe"></canvas>
+    <h1>Meet <span class="shine">Tab Saathi</span></h1>
+    <p>Say it or type it. Your saathi clicks, fills and finds things in your tab while you watch.</p>
+    <ul>
+      <li><svg viewBox="0 0 20 20"><path d="M10 3v8M7 5.5a3 3 0 0 1 6 0V9a3 3 0 0 1-6 0zM4.5 9a5.5 5.5 0 0 0 11 0M10 14.5V17"/></svg>Works by voice, in Indian languages too</li>
+      <li><svg viewBox="0 0 20 20"><path d="M10 2.5l6 2.3v4.7c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8V4.8zM7.3 10l2 2 3.5-3.8"/></svg>Asks before it sends, pays or deletes</li>
+      <li><svg viewBox="0 0 20 20"><circle cx="7" cy="13" r="3.5"/><path d="M9.5 10.5L16 4M13.5 6.5l2 2"/></svg>Uses your own AI key and model</li>
+    </ul>
+    <button class="main big" id="begin">Let's Start</button>
+  </div>
+  <footer class="love">Made with Love <svg viewBox="0 0 20 20" role="img" aria-label="heart"><path d="M10 17S2.8 12.7 2.8 7.7A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7.2 2.1C17.2 12.7 10 17 10 17z"/></svg> by Nikhil</footer>
+</section>
+
+<section class="view" id="chat" inert>
+  <header>
+    <button id="home" class="icon" aria-label="Welcome screen" title="Welcome screen"><img src="icons/48.png" width="26" height="26" alt=""></button>
+    <strong id="state" role="status">Ready</strong>
+    <button id="new" class="icon" aria-label="New task" title="New task"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button id="stats" class="icon" aria-label="Usage" title="Usage"><svg viewBox="0 0 20 20"><path d="M4 16v-5M10 16V4M16 16V8"/></svg></button>
+    <button id="gear" class="icon" aria-label="Settings" title="Settings"><svg viewBox="0 0 20 20"><path d="M3 6h7M15 6h2M3 14h2M10 14h7"/><circle cx="12.5" cy="6" r="2.3"/><circle cx="7.5" cy="14" r="2.3"/></svg></button>
+    <span id="sweep"></span>
+  </header>
+  <main id="log">
+    <section id="hello"><h1>What should I do in this tab?</h1><p>Open the page you want to work on, then tell me the task.</p><div id="tips"></div></section>
+    <div id="feed" aria-live="polite"></div>
+    <div id="thinking" class="fold" aria-hidden="true"><div><canvas id="mini"></canvas><span id="phase">Thinking</span></div></div>
+  </main>
+  <footer id="dock">
+    <div id="bar" class="fold" inert><div><div class="pair"><button id="pause">Pause</button><button id="stop" class="stop">Stop <kbd>Esc</kbd></button></div></div></div>
+    <div id="voice" class="fold" inert><div><div class="voicebox">
+      <canvas id="wave"></canvas>
+      <p id="heard" aria-live="polite"></p>
+      <div class="pair"><button id="vpause">Pause mic</button><button id="vstop" class="stop">Stop listening</button></div>
+    </div></div></div>
+    <form id="ask"><textarea id="text" rows="1" aria-label="Your task" placeholder="Tell me the task"></textarea>
+      <button type="button" class="icon" id="mic" aria-label="Talk" title="Talk" aria-pressed="false"><svg viewBox="0 0 20 20"><rect x="7.3" y="2.5" width="5.4" height="9" rx="2.7"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button>
+      <button class="main" id="go" aria-label="Start"><svg viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></form>
+    <button id="access" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 2.5l6 2.3v4.7c0 4-2.6 6.7-6 8-3.4-1.3-6-4-6-8V4.8z"/></svg><span></span></button>
+  </footer>
+</section>
+
+<section class="view over" id="settings" inert aria-label="Settings">
+  <header><button class="icon back" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><strong>Settings</strong></header>
+  <div class="tabs" role="tablist"><button role="tab" data-t="ai">AI</button><button role="tab" data-t="talk">Voice</button><button role="tab" data-t="look">Look</button><button role="tab" data-t="rules">Control</button><span class="glide"></span></div>
+  <div class="page">
+    <p id="bad" class="alert" role="alert"></p>
+    <div data-p="ai">
+      <div class="field"><b>Provider</b><div id="provider"></div></div>
+      <div class="field"><b>API key</b><div class="secret"><input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="API key" placeholder="Paste your key"><button type="button" class="icon peek" aria-label="Show key"><svg viewBox="0 0 20 20"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div><a id="getkey" target="_blank" rel="noreferrer">Get a key</a></div>
+      <div class="field"><b>Model</b><div id="model"></div></div>
+      <p class="hint" id="ainote"></p>
+      <button id="check">Check key and load models</button><p id="checked" class="hint" role="status"></p>
+      <details><summary>Advanced</summary><div class="field"><b>API address</b><input id="base" type="url" spellcheck="false" aria-label="API address"></div></details>
+      <p class="hint">The page's text, and sometimes a picture of it, goes to this provider while Tab Saathi works. The provider bills you for usage.</p>
+    </div>
+    <div data-p="talk">
+      <div class="field"><b>Voice provider</b><div id="vprovider"></div></div>
+      <div class="field" id="vkeyrow"><b>API key</b><div class="secret"><input id="vkey" type="password" autocomplete="off" spellcheck="false" aria-label="Voice API key" placeholder="Paste your key"><button type="button" class="icon peek" aria-label="Show key"><svg viewBox="0 0 20 20"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div><a id="vgetkey" target="_blank" rel="noreferrer">Get a key</a></div>
+      <div class="field" id="vregionrow"><b>Azure region</b><input id="vregion" spellcheck="false" aria-label="Azure region" placeholder="centralindia"></div>
+      <div class="field" id="vurlrow"><b>Address</b><input id="vurl" type="url" spellcheck="false" aria-label="Voice address"></div>
+      <div class="field"><b>Language you speak</b><div id="vlang"></div></div>
+      <div class="field" id="vmodelrow"><b>Voice model</b><input id="vmodel" spellcheck="false" aria-label="Voice model"></div>
+      <label class="switch"><input id="autosend" type="checkbox"><i></i><span>Send when I stop talking<small>Off: your words go into the text box first</small></span></label>
+      <p class="hint" id="vnote"></p>
+      <p class="hint">While it listens you can say "pause", "continue" or "stop". Approvals always need a click, so nobody nearby can say yes for you.</p>
+    </div>
+    <div data-p="look">
+      <div class="field"><b>Theme</b><div class="themes" role="radiogroup" aria-label="Theme">
+        <label><input type="radio" name="theme" value="light"><i class="t-light"></i>Light</label><label><input type="radio" name="theme" value="dark"><i class="t-dark"></i>Dark</label><label><input type="radio" name="theme" value="system"><i class="t-system"></i>System</label></div></div>
+      <p class="hint">System follows your computer. If your computer is set to reduce motion, the animations stay still.</p>
+    </div>
+    <div data-p="rules">
+      <label class="switch"><input id="full" type="checkbox"><i></i><span>Full access<small>Tab Saathi sends, searches, posts, submits and opens sites without asking you</small></span></label>
+      <label class="switch" id="carefulrow"><input id="careful" type="checkbox"><i></i><span>Still ask before paying or deleting<small>Turn this off to never be asked</small></span></label>
+      <p class="alert warnbox" id="fullwarn">With full access, a mistake or a tricky web page can act in your accounts before you notice. Watch it work, and press Esc to stop.</p>
+      <label class="switch"><input id="mouse" type="checkbox"><i></i><span>Pause when I move the mouse<small>Off: only clicking or typing in the page pauses Tab Saathi</small></span></label>
+      <label class="switch"><input id="remember" type="checkbox"><i></i><span>Remember my keys<small>Stored unencrypted in this Chrome profile. Off: forgotten when Chrome closes</small></span></label>
+      <p class="hint" id="rulesnote"></p>
+      <button id="report">Copy task report</button><p class="hint" id="reported" role="status">Something went wrong? This copies the steps of your last task, with your messages and what was typed, so read it before you share it. Page contents and keys are left out.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view over" id="usage" inert aria-label="Usage">
+  <header><button class="icon back" aria-label="Back"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><strong>Usage</strong></header>
+  <div class="page">
+    <div class="meter"><p id="mlabel">Tokens today</p><div class="huge" id="mnow">0</div><div class="track" role="progressbar" aria-label="Share of today's token limit" aria-valuemin="0" aria-valuemax="100"><span></span></div><p class="hint" id="mleft"></p></div>
+    <div class="tiles" id="tiles"></div>
+    <h2>Last 7 days</h2><div id="week" class="week" role="img"></div>
+    <h2>Models today</h2><div id="bymodel"></div>
+    <div class="field"><b>Daily token limit</b><input id="limit" inputmode="numeric" aria-label="Daily token limit"><p class="hint">Tab Saathi asks before going past it. Set 0 for no limit.</p></div>
+    <button id="wipe">Clear usage history</button>
+  </div>
+</section>
+<script type="module" src="sidepanel.js"></script>
+</body></html>
