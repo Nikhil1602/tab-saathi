@@ -16,7 +16,9 @@
 
 [Features](#features) · [Install](#install) · [Voice](#voice-control) · [Safety](#safety) · [Privacy](#privacy) · [Project layout](#project-layout)
 
-<img src="docs/images/hero.png" alt="Tab Saathi filling in a sales lead form and asking for approval before saving it">
+<img src="docs/tab-saathi-product-demo.gif" width="720" alt="Demo of Tab Saathi: choosing an AI, speaking a task, filling in a lead form, and asking for approval before saving">
+
+<sub>Demo with sample data. The form filling is slowed down so you can follow it.</sub>
 
 </div>
 
@@ -25,6 +27,8 @@ Tab Saathi is an AI agent that lives in the browser's side panel. Give it a task
 > **Early version.** It is tested on sample pages and still being tried on real websites. Watch it while it works.
 
 ## Features
+
+<img src="docs/images/hero.png" alt="Tab Saathi filling in a sales lead form and asking for approval before saving it">
 
 - **Voice or text.** Speak in English, Hindi, mixed Hindi and English, or 10 other Indian languages. Coverage depends on the voice provider.
 - **Works where you're signed in.** It uses your own tab, so there's no separate browser or login.
@@ -147,7 +151,7 @@ There's no build step. After editing, press the reload arrow on `chrome://extens
 
 ## Credits
 
-[Poppins](https://github.com/itfoundry/Poppins) is used under the [SIL Open Font License](fonts/OFL.txt). Google Chrome is a trademark of Google LLC. This project isn't affiliated with or endorsed by Google. Screenshots use sample data.
+[Poppins](https://github.com/itfoundry/Poppins) is used under the [SIL Open Font License](fonts/OFL.txt). Google Chrome is a trademark of Google LLC. This project isn't affiliated with or endorsed by Google. The demo and screenshots use sample data.
 
 <div align="center">
 
