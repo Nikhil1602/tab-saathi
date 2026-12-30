@@ -14,6 +14,13 @@
 ![AI providers](https://img.shields.io/badge/AI%20providers-10-0f9cc4?style=flat-square)
 ![Voice providers](https://img.shields.io/badge/voice%20providers-9-0f9cc4?style=flat-square)
 
+<a href="https://www.producthunt.com/products/tab-saathi" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1383649&amp;theme=dark">
+    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1383649&amp;theme=light" width="250" height="54" alt="Tab Saathi on Product Hunt">
+  </picture>
+</a>
+
 [Features](#features) · [Install](#install) · [Voice](#voice-control) · [Safety](#safety) · [Privacy](#privacy) · [Project layout](#project-layout)
 
 <img src="docs/tab-saathi-product-demo.gif" width="720" alt="Demo of Tab Saathi: choosing an AI, speaking a task, filling in a lead form, and asking for approval before saving">
